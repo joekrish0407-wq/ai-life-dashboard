@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Dashboard</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="life-main">
+
+    <div class="theme-buttons">
+
+<button onclick="changeTheme('red')">
+
+🔥 Red
+
+</button>
+
+<button onclick="changeTheme('purple')">
+
+⚡ Purple
+
+</button>
+
+<button onclick="changeTheme('green')">
+
+💚 Green
+
+</button>
+
+<button onclick="changeTheme('blue')">
+
+💎 Blue
+
+</button>
+
+</div>
+<h1>
+
+AI LIFE REPORT 🚀
+
+</h1>
+
+<p class="life-sub">
+
+Your futuristic analysis 😎
+
+</p>
+
+<div class="cards">
+
+<!-- USER -->
+
+<div class="score-card">
+
+<h2>👤 User</h2>
+
+<h1 id="userName">
+
+User
+
+</h1>
+
+</div>
+
+<!-- HEALTH -->
+
+<div class="score-card">
+
+<h2>💪 Health</h2>
+
+<h1 id="healthScore">
+
+0%
+
+</h1>
+
+</div>
+
+<!-- PRODUCTIVITY -->
+
+<div class="score-card">
+
+<h2>⚡ Productivity</h2>
+
+<h1 id="productivityScore">
+
+0%
+
+</h1>
+
+</div>
+
+<!-- MENTAL -->
+
+<div class="score-card">
+
+<h2>🧠 Mental</h2>
+
+<h1 id="mentalScore">
+
+0%
+
+</h1>
+
+</div>
+
+<!-- LIFE -->
+
+<div class="score-card">
+
+<h2>🚀 Life Score</h2>
+
+<h1 id="lifeScore">
+
+0%
+
+</h1>
+
+</div>
+
+<!-- REPORT -->
+
+<!-- AI RECOMMENDATION -->
+
+<div class="score-card">
+
+<h2>
+
+🤖 AI Recommendations
+
+</h2>
+
+<ul id="recommendBox"
+class="recommend-list">
+
+<li>
+
+Loading recommendations...
+
+</li>
+
+</ul>
+
+</div>
+<div class="score-card">
+
+<h2>🤖 AI Analysis</h2>
+
+<p id="aiReport">
+
+Loading...
+
+</p>
+
+</div>
+
+<!-- BAR -->
+
+<div class="score-card">
+
+<h2>📊 Analytics</h2>
+
+<canvas id="barChart"></canvas>
+
+</div>
+
+<!-- RADAR -->
+
+<div class="score-card">
+
+<h2>😴 Sleep Analytics</h2>
+
+<canvas id="sleepChart"></canvas>
+
+</div>
+
+<!-- POLAR -->
+
+<div class="score-card">
+
+<h2>⚡ Energy Analytics</h2>
+
+<canvas id="energyChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// GET STORAGE
+
+const name =
+localStorage.getItem("name") || "User";
+
+const health =
+Number(localStorage.getItem("health")) || 50;
+
+const productivity =
+Number(localStorage.getItem("productivity")) || 50;
+
+const mental =
+Number(localStorage.getItem("mental")) || 50;
+
+const life =
+Number(localStorage.getItem("life")) || 50;
+
+// SHOW SCORES
+
+document.getElementById(
+"userName"
+).innerHTML = name;
+
+document.getElementById(
+"healthScore"
+).innerHTML =
+health + "%";
+
+document.getElementById(
+"productivityScore"
+).innerHTML =
+productivity + "%";
+
+document.getElementById(
+"mentalScore"
+).innerHTML =
+mental + "%";
+
+document.getElementById(
+"lifeScore"
+).innerHTML =
+life + "%";
+
+// AI REPORT
+
+let report = "";
+
+if(health >= 80){
+
+report +=
+"🔥 Excellent health. ";
+
+}
+else{
+
+report +=
+"⚡ Improve health habits. ";
+
+}
+
+if(productivity >= 80){
+
+report +=
+"🚀 Highly productive. ";
+
+}
+else{
+
+report +=
+"📈 Need more focus. ";
+
+}
+
+if(mental >= 80){
+
+report +=
+"🧠 Strong mindset.";
+
+}
+else{
+
+report +=
+"💙 Relax more.";
+
+}
+
+// AI RECOMMENDATIONS
+
+let tips = [];
+
+// HEALTH
+
+if(health < 70){
+
+tips.push(
+"💪 Improve sleep and water intake for better health."
+);
+
+}
+
+else{
+
+tips.push(
+"🔥 Your health habits are strong. Maintain consistency."
+);
+
+}
+
+// PRODUCTIVITY
+
+if(productivity < 70){
+
+tips.push(
+"⚡ Reduce screen time and improve focus sessions."
+);
+
+}
+
+else{
+
+tips.push(
+"🚀 Your productivity level is impressive."
+);
+
+}
+
+// MENTAL
+
+if(mental < 70){
+
+tips.push(
+"🧠 Practice meditation and reduce stress."
+);
+
+}
+
+else{
+
+tips.push(
+"😎 Your mental wellness is balanced."
+);
+
+}
+
+// LIFE
+
+if(life < 70){
+
+tips.push(
+"📈 Small daily improvements can transform your future."
+);
+
+}
+
+else{
+
+tips.push(
+"🌟 Your lifestyle is moving toward success."
+);
+
+}
+
+// SHOW TIPS
+
+document.getElementById(
+"recommendBox"
+).innerHTML =
+
+tips.map(tip =>
+
+`<li>${tip}</li>`
+
+).join("");
+
+document.getElementById(
+"aiReport"
+).innerHTML =
+report;
+
+// BAR CHART
+
+new Chart(
+
+document.getElementById(
+"barChart"
+),
+
+{
+
+type:"bar",
+
+data:{
+
+labels:[
+
+"Health",
+"Productivity",
+"Mental",
+"Life"
+
+],
+
+datasets:[{
+
+data:[
+
+health,
+productivity,
+mental,
+life
+
+],
+
+backgroundColor:[
+
+"#ff6b6b",
+"#ff9f43",
+"#ff3f81",
+"#8b5cf6"
+
+],
+
+borderRadius:15
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{
+
+display:false
+
+}
+
+},
+
+scales:{
+
+x:{
+
+ticks:{
+
+color:"white"
+
+}
+
+},
+
+y:{
+
+ticks:{
+
+color:"white"
+
+},
+
+beginAtZero:true,
+
+max:100
+
+}
+
+}
+
+}
+
+});
+
+// RADAR
+
+new Chart(
+
+document.getElementById(
+"sleepChart"
+),
+
+{
+
+type:"radar",
+
+data:{
+
+labels:[
+
+"Sleep",
+"Focus",
+"Mind",
+"Energy",
+"Health"
+
+],
+
+datasets:[{
+
+data:[
+
+health,
+productivity,
+mental,
+life,
+health
+
+],
+
+backgroundColor:
+"rgba(255,63,129,0.2)",
+
+borderColor:"#ff3f81"
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{
+
+labels:{
+
+color:"white"
+
+}
+
+}
+
+},
+
+scales:{
+
+r:{
+
+pointLabels:{
+
+color:"white"
+
+},
+
+ticks:{
+
+color:"white",
+
+backdropColor:"transparent"
+
+},
+
+grid:{
+
+color:"rgba(255,255,255,0.1)"
+
+}
+
+}
+
+}
+
+}
+
+});
+
+// POLAR
+
+new Chart(
+
+document.getElementById(
+"energyChart"
+),
+
+{
+
+type:"polarArea",
+
+data:{
+
+labels:[
+
+"Health",
+"Productivity",
+"Mental",
+"Life"
+
+],
+
+datasets:[{
+
+data:[
+
+health,
+productivity,
+mental,
+life
+
+],
+
+backgroundColor:[
+
+"#ff6b6b",
+"#ff9f43",
+"#ff3f81",
+"#8b5cf6"
+
+]
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{
+
+labels:{
+
+color:"white"
+
+}
+
+}
+
+}
+
+}
+
+});
+
+// THEME CHANGE
+
+function changeTheme(theme){
+
+const body =
+document.body;
+
+// RED
+
+if(theme == "red"){
+
+body.style.background =
+"linear-gradient(135deg,#1a0000,#7f1d1d,#450a0a)";
+
+body.style.boxShadow =
+"0 0 100px red inset";
+
+}
+
+// PURPLE
+
+if(theme == "purple"){
+
+body.style.background =
+"linear-gradient(135deg,#240046,#5a189a,#10002b)";
+
+body.style.boxShadow =
+"0 0 100px purple inset";
+
+}
+
+// GREEN
+
+if(theme == "green"){
+
+body.style.background =
+"linear-gradient(135deg,#052e16,#166534,#022c22)";
+
+body.style.boxShadow =
+"0 0 100px lime inset";
+
+}
+
+// BLUE
+
+if(theme == "blue"){
+
+body.style.background =
+"linear-gradient(135deg,#0f172a,#1e3a8a,#020617)";
+
+body.style.boxShadow =
+"0 0 100px cyan inset";
+
+}
+
+}
+</script>
+
+</body>
+</html>

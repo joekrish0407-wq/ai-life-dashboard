@@ -1,0 +1,473 @@
+/* SIGNUP BACKGROUND */
+
+.signup-bg1{
+
+position:fixed;
+
+width:500px;
+
+height:500px;
+
+background:#00f0ff;
+
+border-radius:50%;
+
+top:-150px;
+
+left:-150px;
+
+filter:blur(150px);
+
+opacity:0.5;
+
+animation:float1 7s infinite alternate;
+
+}
+
+.signup-bg2{
+
+position:fixed;
+
+width:500px;
+
+height:500px;
+
+background:#8b5cf6;
+
+border-radius:50%;
+
+bottom:-150px;
+
+right:-150px;
+
+filter:blur(150px);
+
+opacity:0.5;
+
+animation:float2 7s infinite alternate;
+
+}
+
+/* FLOAT */
+
+@keyframes float1{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(40px);
+
+}
+
+}
+
+@keyframes float2{
+
+from{
+
+transform:translateY(0);
+
+}
+
+to{
+
+transform:translateY(-40px);
+
+}
+
+}
+
+/* MAIN */
+
+.signup-main{
+
+width:1250px;
+
+height:720px;
+
+margin:30px auto;
+
+display:flex;
+
+border-radius:40px;
+
+overflow:hidden;
+
+background:rgba(255,255,255,0.05);
+
+backdrop-filter:blur(25px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.5);
+
+position:relative;
+
+z-index:10;
+
+}
+
+/* LEFT */
+
+.signup-left{
+
+flex:1;
+
+padding:80px;
+
+display:flex;
+
+justify-content:center;
+
+flex-direction:column;
+
+background:
+linear-gradient(
+135deg,
+rgba(0,240,255,0.08),
+rgba(139,92,246,0.08)
+);
+
+}
+
+/* TITLE */
+
+.signup-left h1{
+
+font-size:110px;
+
+font-family:'Orbitron',sans-serif;
+
+line-height:0.9;
+
+background:
+linear-gradient(
+90deg,
+#00f0ff,
+#8b5cf6
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 20px rgba(0,240,255,0.5);
+
+margin-bottom:30px;
+
+}
+
+/* TEXT */
+
+.signup-left p{
+
+font-size:22px;
+
+line-height:1.8;
+
+color:#cbd5e1;
+
+max-width:450px;
+
+margin-bottom:40px;
+
+}
+
+/* FEATURES */
+
+.feature-box{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:20px;
+
+}
+
+.feature-box div{
+
+padding:22px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.07);
+
+color:white;
+
+font-size:17px;
+
+backdrop-filter:blur(10px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+transition:0.4s;
+
+}
+
+/* HOVER */
+
+.feature-box div:hover{
+
+transform:translateY(-8px);
+
+background:
+rgba(255,255,255,0.12);
+
+}
+
+/* RIGHT */
+
+.signup-right{
+
+flex:1;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* CARD */
+
+.signup-card{
+
+width:430px;
+
+padding:20px;
+
+}
+
+/* HEADING */
+
+.signup-card h2{
+
+font-size:55px;
+
+margin-bottom:10px;
+
+color:white;
+
+}
+
+/* SUB */
+
+.signup-sub{
+
+color:#94a3b8;
+
+margin-bottom:35px;
+
+font-size:17px;
+
+}
+
+/* INPUT */
+
+.signup-card input{
+
+width:100%;
+
+padding:22px;
+
+margin:15px 0;
+
+border:none;
+
+outline:none;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.07);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+
+font-size:16px;
+
+transition:0.4s;
+
+}
+
+/* PLACEHOLDER */
+
+.signup-card input::placeholder{
+
+color:#cbd5e1;
+
+}
+
+/* FOCUS */
+
+.signup-card input:focus{
+
+border:1px solid #00f0ff;
+
+box-shadow:
+0 0 20px rgba(0,240,255,0.4);
+
+transform:scale(1.02);
+
+}
+
+/* BUTTON */
+
+.signup-card button{
+
+width:100%;
+
+padding:22px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:20px;
+
+background:
+linear-gradient(
+135deg,
+#00f0ff,
+#8b5cf6
+);
+
+color:white;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:0.4s;
+
+letter-spacing:1px;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+/* BUTTON EFFECT */
+
+.signup-card button::before{
+
+content:"";
+
+position:absolute;
+
+width:120%;
+
+height:100%;
+
+background:
+rgba(255,255,255,0.15);
+
+top:0;
+
+left:-120%;
+
+transform:skewX(30deg);
+
+transition:0.6s;
+
+}
+
+.signup-card button:hover::before{
+
+left:120%;
+
+}
+
+/* BUTTON HOVER */
+
+.signup-card button:hover{
+
+transform:translateY(-5px);
+
+box-shadow:
+0 15px 30px rgba(0,240,255,0.4);
+
+}
+
+/* LOGIN LINK */
+
+.login-link{
+
+margin-top:25px;
+
+text-align:center;
+
+color:#cbd5e1;
+
+}
+
+/* LINK */
+
+.login-link a{
+
+color:#00f0ff;
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+/* MOBILE */
+
+@media(max-width:1000px){
+
+.signup-main{
+
+flex-direction:column;
+
+width:95%;
+
+height:auto;
+
+}
+
+.signup-left{
+
+padding:40px;
+
+align-items:center;
+
+text-align:center;
+
+}
+
+.signup-left h1{
+
+font-size:70px;
+
+}
+
+.signup-left p{
+
+font-size:18px;
+
+}
+
+.signup-card{
+
+width:90%;
+
+padding:40px 0;
+
+}
+
+}

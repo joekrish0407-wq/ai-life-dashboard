@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Life Details</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- GLOW -->
+
+<div class="life-bg1"></div>
+<div class="life-bg2"></div>
+<div class="life-bg3"></div>
+
+<!-- MAIN -->
+
+<div class="life-main">
+
+<h1>
+
+Life Analysis
+
+</h1>
+
+<p class="life-sub">
+
+Fill your lifestyle details 😎
+
+</p>
+
+<div class="life-grid">
+
+<!-- PERSONAL -->
+
+<div class="life-card personal-card">
+
+<h2>👤 Personal</h2>
+
+<input type="text"
+id="name"
+placeholder="Your Name">
+
+<input type="number"
+id="age"
+placeholder="Your Age">
+
+<select id="gender">
+
+<option>Male</option>
+<option>Female</option>
+
+</select>
+
+</div>
+
+<!-- HEALTH -->
+
+<div class="life-card health-card">
+
+<h2>💪 Health</h2>
+
+<input type="number"
+id="sleep"
+placeholder="Sleep Hours">
+
+<input type="number"
+id="water"
+placeholder="Water Intake (Litres)">
+
+<select id="exercise">
+
+<option>Daily</option>
+<option>Sometimes</option>
+<option>Rarely</option>
+
+</select>
+
+</div>
+
+<!-- PRODUCTIVITY -->
+
+<div class="life-card goal-card">
+
+<h2>⚡ Productivity</h2>
+
+<input type="number"
+id="screen"
+placeholder="Screen Time">
+
+<input type="number"
+id="work"
+placeholder="Work Hours">
+
+<select id="motivation">
+
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+
+</select>
+
+</div>
+
+<!-- MENTAL -->
+
+<div class="life-card mind-card">
+
+    <select id="mood">
+
+<option>Happy</option>
+
+<option>Motivated</option>
+
+<option>Sad</option>
+
+<option>Angry</option>
+
+</select>
+
+<h2>🧠 Mental Health</h2>
+
+<select id="stress">
+
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+
+</select>
+
+<input type="text"
+id="goal"
+placeholder="Your Future Goal">
+
+</div>
+
+</div>
+
+<button class="generate-btn"
+onclick="generateDashboard()">
+
+GENERATE LIFE DASHBOARD 🚀
+
+</button>
+
+</div>
+
+<script>
+
+function generateDashboard(){
+
+// GET VALUES
+
+const name =
+document.getElementById(
+"name"
+).value;
+
+const sleep =
+parseInt(
+document.getElementById(
+"sleep"
+).value
+) || 0;
+
+const water =
+parseInt(
+document.getElementById(
+"water"
+).value
+) || 0;
+
+const screen =
+parseInt(
+document.getElementById(
+"screen"
+).value
+) || 0;
+
+const work =
+parseInt(
+document.getElementById(
+"work"
+).value
+) || 0;
+
+const exercise =
+document.getElementById(
+"exercise"
+).value;
+
+const motivation =
+document.getElementById(
+"motivation"
+).value;
+
+const stress =
+document.getElementById(
+"stress"
+).value;
+
+// START SCORE
+
+let health = 50;
+let productivity = 50;
+let mental = 50;
+
+// HEALTH
+
+if(sleep >= 8){
+
+health += 25;
+
+}
+else{
+
+health -= 10;
+
+}
+
+if(water >= 3){
+
+health += 20;
+
+}
+
+if(exercise == "Daily"){
+
+health += 20;
+
+}
+else if(exercise == "Rarely"){
+
+health -= 15;
+
+}
+
+// PRODUCTIVITY
+
+if(screen <= 5){
+
+productivity += 25;
+
+}
+else{
+
+productivity -= 10;
+
+}
+
+if(work >= 5){
+
+productivity += 20;
+
+}
+
+if(motivation == "High"){
+
+productivity += 25;
+
+}
+else if(motivation == "Low"){
+
+productivity -= 20;
+
+}
+
+// MENTAL
+
+if(stress == "Low"){
+
+mental += 25;
+
+}
+else if(stress == "High"){
+
+mental -= 20;
+
+}
+
+// FINAL LIFE
+
+let life = Math.round(
+
+(health + productivity + mental) / 3
+
+);
+
+// LIMIT
+
+health =
+Math.max(0,
+Math.min(100,health));
+
+productivity =
+Math.max(0,
+Math.min(100,productivity));
+
+mental =
+Math.max(0,
+Math.min(100,mental));
+
+life =
+Math.max(0,
+Math.min(100,life));
+
+// SAVE
+
+localStorage.setItem(
+"name",
+name
+);
+
+localStorage.setItem(
+"health",
+health
+);
+
+localStorage.setItem(
+"productivity",
+productivity
+);
+
+localStorage.setItem(
+"mental",
+mental
+);
+
+localStorage.setItem(
+"life",
+life
+);
+
+// DEBUG
+
+console.log(
+health,
+productivity,
+mental,
+life
+);
+
+// NEXT PAGE
+
+window.location.href =
+"dashboard.html";
+
+}
+
+</script>
+
+</body>
+</html>
